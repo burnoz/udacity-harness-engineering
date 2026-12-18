@@ -1,5 +1,8 @@
 # Reflection Brief — Harness Engineering Capstone
 
+**Name:** Bruno Zabala  
+**Date:** 12/18/2026
+
 **Environment**
 
 - Model(s): `claude-haiku-5-5` for System 1 (live, per `system1/run_20261214_181336/summary.md`) and System 2 (live, default model; `case_facts_call.json` shows `"model": "claude-haiku-5-5"`). System 3 uses no model (validator is offline). System 4's shift ran offline from `fixtures/recorded_responses/shift_C_2026-04-30.json`, so no live model call was made for it.
@@ -66,7 +69,6 @@
 ## Part 3 — Honest assessment
 
 19. **What broke.**
-    - Python 3.13 was not on the machine (only 3.8 and 3.10). I installed it with `uv python install 3.13` (about 2 minutes).
     - System 2's first `pytest` run showed 28 passed and 2 skipped, not 30. The two skips need run artifacts. The skip message says to run `--build`, but `--all` produced the artifacts too. After running `python -m retail_context.run --all`, the suite showed 30 passed (`system2/pytest.log`).
     - System 4's seed command in the README failed because `data/` did not exist, so I created it first.
     - System 1's README says 29 tests; the suite has 30, which matches the project instructions.
